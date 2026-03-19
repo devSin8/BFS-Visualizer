@@ -34,7 +34,7 @@ bfs-visualizer/
 ```
 
 ## Setup
-From `aiapp/bfs-visualizer`:
+From `bfs-visualizer`:
 ```bash
 npm install
 npm run dev -- --port 5173
