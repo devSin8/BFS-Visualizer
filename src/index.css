@@ -1,0 +1,28 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light dark;
+}
+
+/* BFS edge traversal pulse */
+.bfs-edge-pulse {
+  stroke-dasharray: 6 4;
+  animation: bfs-dash 900ms linear infinite;
+}
+
+@keyframes bfs-dash {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -40;
+  }
+}
+
+/* React Flow focus outline removal (we provide our own in sidebar). */
+.react-flow__node:focus {
+  outline: none;
+}
+
