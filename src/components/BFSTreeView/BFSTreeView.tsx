@@ -96,18 +96,22 @@ export default function BFSTreeView() {
 
     const levelYs = (d: number) => d * 100
     const levelXSpacing = 110
-    const maxCount = Math.max(...Array.from(levels.values()).map((arr) => arr.length), 1)
-    const totalWidth = (maxCount - 1) * levelXSpacing
 
     const nodes: Node<{ label: string; bfsStatus?: BfsNodeStatus }>[] = []
     const edges: Edge[] = []
 
+    // ✅ FIX: center EACH level independently
     for (const [d, ids] of levels.entries()) {
-      const startX = -totalWidth / 2
+      const levelWidth = (ids.length - 1) * levelXSpacing
+      const startX = -levelWidth / 2
+
       ids.forEach((id, idx) => {
         nodes.push({
           id,
-          position: { x: startX + idx * levelXSpacing, y: levelYs(d) },
+          position: {
+            x: startX + idx * levelXSpacing,
+            y: levelYs(d),
+          },
           data: {
             label: nodesById.get(id) ?? id,
             bfsStatus: bfsStatusForStep(step, id),
@@ -144,7 +148,6 @@ export default function BFSTreeView() {
 
   useEffect(() => {
     if (!rfRef.current || !tree) return
-    // Keep the tree in view when new nodes expand.
     rfRef.current.fitView({ padding: 0.2, duration: 250 })
   }, [tree])
 
@@ -167,6 +170,8 @@ export default function BFSTreeView() {
           elementsSelectable={false}
           panOnScroll={false}
           zoomOnScroll={false}
+          translateExtent={[[-1000, -1000], [1000, 1000]]} 
+          nodeExtent={[[-1000, -1000], [1000, 1000]]}        
           onInit={(instance) => {
             rfRef.current = instance
           }}
@@ -181,4 +186,3 @@ export default function BFSTreeView() {
     </div>
   )
 }
-
